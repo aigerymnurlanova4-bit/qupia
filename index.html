@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Құпия сөз: математикалық квест</title>
+<meta name="claude:search" content="Қазақша математикалық квест. Сегіз тақырып бойынша есеп шығарып, құлыптарды ашып, жасырын сөзді жинайды. Уақыт өлшегіш пен айыппұлды көмек бар, escape room ойынына ұқсайды.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Unbounded:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#e4f5ee;--card:#fff;--ink:#0d3b34;--acc:#08735f;--on:#fff;--gold:#ffc43d}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#07211e;--card:#10362f;--ink:#e9fff8;--acc:#4fe0b8;--on:#07211e}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#07211e;--card:#10362f;--ink:#e9fff8;--acc:#4fe0b8;--on:#07211e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'Noto Sans',system-ui,sans-serif;text-align:center}
+main{max-width:520px;margin:auto;padding:16px 12px}
+h1,#word{font-family:Unbounded,sans-serif}
+#word{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:14px 0}
+#word span{background:var(--card);border:2px solid var(--gold);border-radius:8px;padding:8px 0;font-size:1.2rem}
+#word span.open{background:var(--gold);color:#3a2500}
+section{background:var(--card);border-radius:20px;padding:20px 14px}
+#q{font-size:1.3rem;font-weight:700}
+input,button{font:inherit;font-weight:700;border-radius:10px;border:2px solid var(--acc);padding:10px 14px;margin:4px}
+input{width:140px;background:transparent;color:var(--ink);text-align:center}
+button{background:var(--acc);color:var(--on);cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<h1>🔐 Құпия сөз</h1>
+<p>8 құлыпты ашып, соңғы сабақтың құпия сөзін жинаңыз. Жауап тек сан.</p>
+<div id="time"></div>
+<div id="word"></div>
+<section>
+<h2 id="h"></h2>
+<p id="q"></p>
+<div id="form">
+<input id="in" inputmode="decimal" aria-label="Жауап">
+<button id="ok">Ашу 🔓</button>
+<button id="help">Көмек (+30 сек)</button>
+</div>
+<p id="msg" aria-live="polite"></p>
+</section>
+</main>
+<script>
+const $=i=>document.getElementById(i);
+const R=[
+['📈 Логарифм','log₃81 + log₂16 = ?',8,'3⁴ = 81, 2⁴ = 16'],
+['📐 Тригонометрия','4·cos60° + 6·sin30° = ?',5,'cos60° = sin30° = 1/2'],
+['👩‍👦 Мәтін есеп','Анасы ұлынан 3 есе үлкен. Жастарының қосындысы 48. Ұлы неше жаста?',12,'x + 3x = 48'],
+['🎢 Квадраттық функция','x² − 7x + 10 = 0 теңдеуінің үлкен түбірі?',5,'Виет: қосындысы 7, көбейтіндісі 10'],
+['🌀 Комплекс сандар','|6 + 8i| = ?',10,'√(a² + b²)'],
+['🗺️ Масштаб','Масштаб 1:200 000. Картада 4 см. Нақты қашықтық неше км?',8,'1 см = 2 км'],
+['⚖️ Пропорция','3 кг алма 1200 тг. 5 кг алма неше теңге?',2000,'Алдымен 1 кг бағасын тап'],
+['🍕 Бөлшек','90-ның 2/3 бөлігі қанша?',60,'90 : 3 · 2']];
+const W=[...'ЖАРАЙСЫҢ'];
+let n=0,sec=0;
+const clock=()=>$('time').textContent='⏱ '+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');
+const timer=setInterval(()=>{sec++;clock()},1000);
+function show(){
+$('word').innerHTML=W.map((l,i)=>i<n?'<span class="open">'+l+'</span>':'<span>?</span>').join('');
+if(n<8){$('h').textContent=(n+1)+'-құлып: '+R[n][0];$('q').textContent=R[n][1];$('in').value=''}
+else{clearInterval(timer);$('h').textContent='🎉 ЖАРАЙСЫҢ!';$('q').textContent='Барлық құлып ашылды. Курс сәтті аяқталды!';$('form').hidden=true}}
+function check(){
+if(n>=8)return;
+const v=$('in').value.trim().replace(/\s/g,'').replace(',','.');
+if(v!==''&&Number(v)===R[n][2]){n++;$('msg').textContent='✅ Құлып ашылды!';show()}
+else $('msg').textContent='❌ Қате, тағы ойлан!'}
+$('ok').onclick=check;
+$('in').onkeydown=e=>{if(e.key==='Enter')check()};
+$('help').onclick=()=>{sec+=30;clock();$('msg').textContent='💡 '+R[n][3]};
+clock();show();
+</script>
+</body>
+</html>
